@@ -1,0 +1,144 @@
+\documentclass[prd, singlecolumn, nofootinbib, floatfix]{revtex4-1}
+%\usepackage{silence}
+%\usepackage{draftwatermark}
+\usepackage{dcolumn}    % For aligning numbers at the decimal point
+
+% Define a new column type "d" for numeric columns.
+% The syntax is: D{input sep}{output sep}{number of digits}
+% For example, d{6} expects up to 6 digits (you can adjust this as needed).
+\newcolumntype{d}[1]{D{.}{.}{#1}}
+\usepackage{lmodern} % math, rm, ss, tt
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[scr=boondoxo,frak=boondox,bb=boondox]{mathalfa}
+\pdfoutput=1
+\usepackage{makecell, multirow}
+\setcellgapes{3pt}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage[vlines]{tabularht}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usepackage[]{draftfigure}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\usepackage{color}
+\usepackage{color,soul}
+\usepackage{ulem}
+\usepackage{multirow}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage{rotating}
+\usepackage{afterpage}
+\usepackage{soul}
+\usepackage{fancyvrb}
+\usepackage{lineno}
+\usepackage{amsmath}
+\usepackage{xspace}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{amssymb,latexsym,mathrsfs}
+\usepackage{multirow,bigdelim, booktabs}
+\usepackage{bigints}
+\usepackage{soul}
+\usepackage{graphicx}
+\usepackage{subcaption}
+%\usepackage{subfig}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{epsfig}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{color}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{textcomp}
+\usepackage[title]{appendix}
+\usepackage{tabularx}
+\usepackage{natbib}
+\usepackage{graphicx}
+\setcitestyle{authoryear,open={(},close={)}} 
+
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+} 
+
+\input{PLASTICC_sims_newcommand.tex}
+\definecolor{mediumpurple}{rgb}{0.58, 0.44, 0.86}
+\begin{document} 
+
+\section*{Revision Comments}
+We thank the referee for their detailed report and constructive recommendations. We have carefully considered each point and provide our responses below.
+\newline
+
+\textbf{\underline{Reviwer:}}
+This is a forecast for supernova cosmology using only photometric data from the upcoming LSST which will discover $\sim 10^6$ SNe Ia - only a small fraction of which however will be classified and have their redshifts measured spectroscopically (by other telescopes). It is therefore necessary to identify potential biases from a purely photometric analysis, as is done here. It extends and improves on a previous LSST forecast (Mitra et al. 2023) by performing simulations with host galaxy photometric redshifts, while accounting for misclassifications i.e. non-SNe Ia contamination. Starting with light curve fitting, the analysis attempts to include all known systematics in order to create a bias-corrected Hubble diagram which is then used for dark energy parameter estimation.
+
+The authors are to be congratulated for this detailed exercise which will hopefully lead to further exercises that address more interesting science, e.g. sensitivity to anisotropies, as will be possible with this huge dataset. However I would first like the following issues to be addressed before recommending publication.
+
+\textbf{\underline{Major concerns}:}
+
+1.\textit{ Peculiar velocities are rather important for supernova cosmology (e.g. Davis et al. ApJ 741, 67, 2011), however this is mentioned only twice in passing (lines 218 \& 634). How exactly has it has been modelled within the mock sample? Has a coherent bulk flow been included or are only uncorrelated peculiar velocities considered? It would be helpful if all this is explicitly stated. It would be interesting to know in particular what is the size of the coherent bulk flow allowed in the simulations for the 'low z' (z < 0.08) sample.}
+
+
+\textbf{Response:} \ayan{ In this work we focus on biases specific to a fully photometric LSST SN analysis, namely host photo-z, classification, contamination, host mis-association, and bias correction. Coherent peculiar-velocity fields or bulk flows are therefore not  modelled in our simulations. We clarified our peculiar velocity assumptions in L. 241.}\ \ 
+
+
+
+
+2. \textit{The manner in which systematics are included (lines 495-505) is rather unsatisfactory. It does not account for the systematic uncertainties on the pipeline selection itself! It is not standard practice (at least in (astro)particle physics) when creating separate MC datasets for various systematic effects, to take the same event generator level MC events which make it to final sample in the baseline and see how they look with the systematics parameters changed. *Rather the whole selection must be redone on the MC datasets with the parameters changed*. Also why is this done only for the first 7 listed - and not for all of them? This may need some additional work but the results will be unconvincing otherwise.}
+
+\textbf{Response:} \ayan{Please check  line 498 in the revised manuscript where we clarified that we did the analysis  
+  in the way  the referee suggested. }
+
+\textbf{\underline{Queries}:}
+
+\textbf{I)}Line 145: "Here we exclude all spectroscopic information in the high -z simulation ..." Why? \ayan{Line 145 to 148 in the manuscript explicitly addresses this question. }
+
+\textbf{II)} Lines 270-273: "For the low-z sample, we do not use measured rates; instead, we arbitrarily generate 4200 SNe Ia, with a redshift distribution following Eq. 1, such that the number of selected events is roughly 10\% of the high-z Ia sample." What is the rationale for this choice?
+\ayan{
+The rationale is to focus on the high-$z$ photometric sample and not the low-$z$ spectroscopic sample.}
+
+\textbf{III)} Lines 454-457: "The fitted photo-z uncertainty is not explicitly used in our analysis." Why - especially since it is acknowledged that this will "increase the uncertainty on the SALT3 fitted parameters"?
+\ayan{We didnot have the necessary infrastructure to use it, yet. We mentioned this in the list of potential improvements in conclusion of the revised manuscript.}
+
+\textbf{IV)} Line 470: Why is the minimum redshift here 0.01? In the JLA \& Pantheon/Pantheon+ catalogs, there are many SNe Ia below this redshift. (When low-z SNe Ia have been removed in previous analyses, explicitly stating contamination by peculiar velocities as the reason, the cut was z>0.023.
+
+\ayan{The specific low-$z$ cut is now shown in cut 7 in Sec. III-B. line 473. Pantheon+ uses events below $0.01$ because they measure $H_0$, but we don't measure $H_0$.  }
+
+\textbf{V)}  Line 474: Is the sigma (z\_phot) here different from the "fitted photo-z uncertainty" referred to above (lines 454-457)? If yes, then is it consistent with what is stated there?
+\ayan{Yes and Yes, and clarified in the text in L. 457 and 475}
+
+\textbf{VI)} Figure 4:
+Comparing Fig.4b vs 4a, the trigger and cuts employed select for SNe Ia for which at high z, z\_phot is significantly overestimated compared to z\_true. Fig.4a has many SNe at high redshift on both sides of $\Delta= 0$ but in Fig.4b, the upper part is completely suppressed while those with negative $\Delta$ survive more. It'd be interesting to see how much this contributes to the bias evident in Fig.8.
+\ayan{It is unclear to us how to do such a test. }
+
+\textbf{VII)} Fig.4c \& 4d show 4 streaks with negative slopes. This means that z\_phot for nearby SNe Ia are overestimated and for distant ones underestimated. This can bias the lever arm of the Hubble diagram, because it will make lower z\_phot SNe Ia look brighter than they should be at that z\_phot (because they are actually at lower z\_true), while at higher redshift SNe Ia will look dimmer than they should be.
+\ayan{The bias correction sim has exactly the same biases as in the data, which is the most optimistic case. So cosmology biases from photo-$z$ will be much more subtle than what  we see in Fig. 4. }
+
+\textbf{VIII)} For the 2 remaining cuts (lines 471-476), the loss accounting for the effect I'm worried about is reported (lines 526-529) . Do we know that the corresponding effects for the previous 7 cuts (lines 462-470) are negligible?
+\ayan{We added clarification in L. 524 }
+
+\textbf{IX)} Table VIII
+The biases are being quoted only for $w_0-w_a$. Can this not also be done for the observationally more meaningful parameters like $q_0$?
+\ayan{Maybe interesting for real data, but our fast cosmology fitter does not include $q_0$.}
+
+ \textbf{\underline{Data Editor Review}}:
+One of our data editors has reviewed your initial manuscript submission and has the following suggestion(s) to help improve the data, software citation and/or overall content. Please treat this as you would a reviewer's comments and respond accordingly in your report to the science editor. Questions can be sent directly to the data editors at data-editors@aas.org.
+
+\textbf{A)} I think some of the SNANA details could be improved. For instance, while there are no formal GitHub releases, there are git tags, which are currently at v12. Providing the git-tag would be useful for the reader to understand the relationship these results and any underlying coded. That might be important also for comparison to other SNANA-based results, using other versions.
+\ayan{We added git tag version 11-5t in Sec. II B footnote, and updated SNANA manual to explain why a single git-tag
+is not necessarily adequate; see Sec 2.5 in \url{https://github.com/RickKessler/SNANA/blob/master/doc/snana_manual.pdf}}
+
+
+\textbf{B)} Similarly, it looks like SNANA depends on SNDATA\_ROOT, and there are many versions of SNDATA\_ROOT (now up to v13 -- ahead of the github version??) on Zenodo. If that material is important to the reproducibility of these current results, then mention the SNDATA\_ROOT you used and cite that specific version in your text and in the bibliography -- Zenodo provides good bibtex to make this formal citation.
+\ayan{SNDATA\_ROOT contains only public products based on publications: products are added over time but never change.  }
+
+\end{document}
